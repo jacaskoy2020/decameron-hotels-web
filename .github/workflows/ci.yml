@@ -41,8 +41,9 @@ jobs:
       - name: Pruebas E2E en navegador (Cypress)
         uses: cypress-io/github-action@v6
         with:
-          start: npm run preview -- --port 5173
-          wait-on: "http://localhost:5173"
+          install: false
+          start: npx vite preview --host 127.0.0.1 --port 4173
+          wait-on: "http://127.0.0.1:4173"
           wait-on-timeout: 60
         env:
-          CYPRESS_BASE_URL: "http://localhost:5173"
+          CYPRESS_BASE_URL: "http://127.0.0.1:4173"

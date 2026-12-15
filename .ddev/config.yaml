@@ -1,7 +1,7 @@
 name: decameron-hotels-web
 type: generic
 docroot: ""
-nodejs_version: "20"
+nodejs_version: "22"
 webserver_type: generic
 omit_containers: [db]
 router_http_port: "80"

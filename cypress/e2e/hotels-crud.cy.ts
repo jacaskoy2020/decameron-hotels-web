@@ -1,3 +1,5 @@
+import { AUTH_VISIT_OPTIONS, mockAuthenticatedSession } from "../support/e2e";
+
 describe("Gestión de Hoteles - CRUD y Errores 422 (FE-HU-03..05)", () => {
   beforeEach(() => {
     cy.intercept("GET", "**/api/v1/catalogs", {
@@ -64,7 +66,8 @@ describe("Gestión de Hoteles - CRUD y Errores 422 (FE-HU-03..05)", () => {
     }).as("deleteHotel");
 
     cy.viewport(1366, 768);
-    cy.visit("/");
+    mockAuthenticatedSession();
+    cy.visit("/", AUTH_VISIT_OPTIONS);
     cy.wait("@getHotels");
 
     // 1. Intentar crear con NIT duplicado -> debe mostrar error 422 en UI

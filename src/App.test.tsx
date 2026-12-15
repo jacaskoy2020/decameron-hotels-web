@@ -1,17 +1,30 @@
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
-import { httpClient } from "./api/httpClient";
+import { httpClient, setStoredToken } from "./api/httpClient";
 import { clearCatalogsCache } from "./features/catalogs/useCatalogs";
 
-describe("App Layout Base y Dashboard Hoteles (FE-HU-01 / FE-HU-03)", () => {
+describe("App Layout Base y Dashboard Hoteles (FE-HU-01 / FE-HU-03 / AUTH)", () => {
   beforeEach(() => {
     clearCatalogsCache();
+    setStoredToken("demo-token-123");
     vi.restoreAllMocks();
   });
 
-  it("renderiza encabezado Decameron y listado inicial de hoteles", async () => {
+  it("renderiza encabezado Decameron y listado inicial de hoteles tras validar sesión", async () => {
     vi.spyOn(httpClient, "get").mockImplementation((url) => {
+      if (url === "/auth/me") {
+        return Promise.resolve({
+          data: {
+            data: {
+              id: 1,
+              name: "Gerente de Operaciones",
+              email: "gerente@decameron.com",
+              role: "gerente",
+            },
+          },
+        });
+      }
       if (url === "/catalogs") {
         return Promise.resolve({
           data: {
@@ -45,7 +58,7 @@ describe("App Layout Base y Dashboard Hoteles (FE-HU-01 / FE-HU-03)", () => {
 
     render(<App />);
 
-    expect(screen.getByText("Hoteles Decameron")).toBeInTheDocument();
+    expect(await screen.findByText("Hoteles Decameron")).toBeInTheDocument();
     expect(await screen.findByText("DECAMERON CARTAGENA")).toBeInTheDocument();
     expect(screen.getAllByText("42 / 42").length).toBeGreaterThanOrEqual(1);
   });

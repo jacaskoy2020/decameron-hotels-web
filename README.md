@@ -20,6 +20,13 @@ Aplicación web desacoplada (SPA) construida con **React 18 + Vite + TypeScript 
 
 ---
 
+## Acceso al Sistema (Autenticación Bearer Token)
+
+Al abrir la aplicación verás la pantalla de inicio de sesión protegida con **Laravel Sanctum**.
+Puedes usar el botón **"Autocompletar"** en el formulario o ingresar con:
+- **Correo:** `gerente@decameron.com`
+- **Contraseña:** `Decameron2026*`
+
 ## Guía paso a paso para ejecutar en local ("nivel abuelita")
 
 > **Requisito previo:** Primero debes tener el Backend corriendo (ver instrucciones en [decameron-hotels-api](https://github.com/jacaskoy2020/decameron-hotels-api)).

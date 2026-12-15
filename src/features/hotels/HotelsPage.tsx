@@ -4,7 +4,9 @@ import {
   AlertTriangle,
   BedDouble,
   Building2,
+  CheckCircle2,
   Loader2,
+  MapPin,
   Pencil,
   Plus,
   RefreshCw,
@@ -35,6 +37,7 @@ export function HotelsPage() {
 
   const totalMaxRooms = hotels.reduce((acc, h) => acc + h.max_rooms, 0);
   const totalAssignedRooms = hotels.reduce((acc, h) => acc + h.assigned_rooms, 0);
+  const totalAvailableRooms = Math.max(0, totalMaxRooms - totalAssignedRooms);
 
   const handleSearchSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -77,40 +80,67 @@ export function HotelsPage() {
 
   return (
     <section className="space-y-4">
+      {/* Encabezado y acción principal */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-decameron-navy">Hoteles de la Compañía</h1>
+          <h1 className="text-xl font-extrabold text-decameron-navy">Hoteles de la Compañía</h1>
           <p className="text-xs text-slate-600">
-            Administra los datos tributarios y la capacidad máxima de habitaciones por hotel.
+            Administra los datos tributarios (NIT) y la distribución de habitaciones por hotel.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="hidden items-center gap-4 rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs sm:flex">
-            <div>
-              <span className="text-slate-500">Hoteles:</span>{" "}
-              <strong className="text-decameron-navy">{hotels.length}</strong>
-            </div>
-            <div className="h-4 w-px bg-slate-200" />
-            <div>
-              <span className="text-slate-500">Habitaciones:</span>{" "}
-              <strong className="text-decameron-navy">
-                {totalAssignedRooms} / {totalMaxRooms}
-              </strong>
-            </div>
-          </div>
+        <button
+          type="button"
+          onClick={openCreateModal}
+          className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-decameron-gold to-orange-500 px-4 py-2 text-sm font-bold text-white shadow-sm transition hover:brightness-105"
+        >
+          <Plus className="h-4 w-4" />
+          Nuevo Hotel
+        </button>
+      </div>
 
-          <button
-            type="button"
-            onClick={openCreateModal}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-decameron-navy px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-decameron-blue"
-          >
-            <Plus className="h-4 w-4" />
-            Nuevo Hotel
-          </button>
+      {/* KPIs compactos para portátiles de 13" y 15" */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-decameron-blue">
+            <Building2 className="h-5 w-5" />
+          </div>
+          <div>
+            <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
+              Hoteles registrados
+            </p>
+            <p className="text-lg font-extrabold text-decameron-navy">{hotels.length}</p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-orange-50 text-decameron-gold">
+            <BedDouble className="h-5 w-5" />
+          </div>
+          <div>
+            <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
+              Habitaciones configuradas
+            </p>
+            <p className="text-lg font-extrabold text-decameron-navy">
+              {totalAssignedRooms} / {totalMaxRooms}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-sm">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+            <CheckCircle2 className="h-5 w-5" />
+          </div>
+          <div>
+            <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
+              Cupo disponible por asignar
+            </p>
+            <p className="text-lg font-extrabold text-emerald-700">{totalAvailableRooms}</p>
+          </div>
         </div>
       </div>
 
+      {/* Buscador */}
       <form
         onSubmit={handleSearchSubmit}
         className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white p-3 shadow-sm"
@@ -126,12 +156,12 @@ export function HotelsPage() {
             }}
             placeholder="Buscar por nombre, NIT o ciudad..."
             aria-label="Buscar hoteles"
-            className="w-full rounded-lg border border-slate-300 py-1.5 pl-9 pr-3 text-sm focus:border-decameron-blue focus:outline-none focus:ring-1 focus:ring-decameron-blue"
+            className="w-full rounded-lg border border-slate-300 py-1.5 pl-9 pr-3 text-sm focus:border-decameron-blue focus:outline-none focus:ring-2 focus:ring-decameron-sky/20"
           />
         </div>
         <button
           type="submit"
-          className="rounded-lg bg-slate-800 px-3.5 py-1.5 text-sm font-medium text-white hover:bg-slate-700"
+          className="rounded-lg bg-decameron-navy px-4 py-1.5 text-sm font-semibold text-white transition hover:bg-decameron-blue"
         >
           Buscar
         </button>
@@ -149,6 +179,7 @@ export function HotelsPage() {
         )}
       </form>
 
+      {/* Tabla principal */}
       <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
         {loading && (
           <div className="flex flex-col items-center justify-center gap-2 px-4 py-12 text-sm text-slate-600">
@@ -188,7 +219,7 @@ export function HotelsPage() {
               <button
                 type="button"
                 onClick={openCreateModal}
-                className="mt-1 inline-flex items-center gap-1.5 rounded-lg bg-decameron-navy px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-decameron-blue"
+                className="mt-1 inline-flex items-center gap-1.5 rounded-lg bg-decameron-gold px-3.5 py-1.5 text-xs font-bold text-white hover:bg-orange-600"
               >
                 <Plus className="h-3.5 w-3.5" />
                 Registrar primer hotel
@@ -199,13 +230,13 @@ export function HotelsPage() {
 
         {!loading && !error && hotels.length > 0 && (
           <table className="w-full table-fixed border-collapse text-left text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-600">
+            <thead className="border-b border-sky-100 bg-sky-50/70 text-xs uppercase tracking-wide text-decameron-navy">
               <tr>
-                <th className="w-[30%] px-4 py-2.5 font-semibold">Hotel</th>
-                <th className="w-[15%] px-3 py-2.5 font-semibold">Ciudad</th>
-                <th className="w-[14%] px-3 py-2.5 font-semibold">NIT</th>
-                <th className="w-[21%] px-3 py-2.5 font-semibold">Capacidad</th>
-                <th className="w-[20%] px-4 py-2.5 text-right font-semibold">Acciones</th>
+                <th className="w-[30%] px-4 py-2.5 font-bold">Hotel</th>
+                <th className="w-[15%] px-3 py-2.5 font-bold">Ciudad</th>
+                <th className="w-[14%] px-3 py-2.5 font-bold">NIT</th>
+                <th className="w-[21%] px-3 py-2.5 font-bold">Capacidad</th>
+                <th className="w-[20%] px-4 py-2.5 text-right font-bold">Acciones</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
@@ -216,32 +247,35 @@ export function HotelsPage() {
                     : 0;
                 const isFull = hotel.available_rooms === 0;
                 return (
-                  <tr key={hotel.id} className="transition hover:bg-slate-50/70">
+                  <tr key={hotel.id} className="transition hover:bg-sky-50/40">
                     <td className="px-4 py-3">
                       <Link
                         to={`/hotels/${hotel.id}`}
-                        className="block truncate font-semibold text-decameron-navy hover:text-decameron-blue hover:underline"
+                        className="block truncate font-bold text-decameron-navy hover:text-decameron-blue hover:underline"
                       >
                         {hotel.name}
                       </Link>
                       <span className="block truncate text-xs text-slate-500">{hotel.address}</span>
                     </td>
                     <td className="truncate px-3 py-3 text-xs font-medium text-slate-700">
-                      {hotel.city.name}
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className="h-3 w-3 shrink-0 text-decameron-sky" />
+                        {hotel.city.name}
+                      </span>
                     </td>
                     <td className="truncate px-3 py-3 font-mono text-xs text-slate-700">
                       {hotel.nit}
                     </td>
                     <td className="px-3 py-3">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-slate-800">
+                        <span className="font-bold text-slate-800">
                           {hotel.assigned_rooms} / {hotel.max_rooms}
                         </span>
                         <span
-                          className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                          className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                             isFull
                               ? "bg-emerald-100 text-emerald-800"
-                              : "bg-amber-100 text-amber-800"
+                              : "bg-orange-100 text-orange-800"
                           }`}
                         >
                           {isFull ? "Completo" : `Disp: ${hotel.available_rooms}`}
@@ -250,7 +284,9 @@ export function HotelsPage() {
                       <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
                         <div
                           className={`h-full rounded-full ${
-                            isFull ? "bg-emerald-500" : "bg-decameron-gold"
+                            isFull
+                              ? "bg-emerald-500"
+                              : "bg-gradient-to-r from-decameron-gold to-decameron-sun"
                           }`}
                           style={{ width: `${percent}%` }}
                         />
@@ -260,7 +296,7 @@ export function HotelsPage() {
                       <div className="flex items-center justify-end gap-1.5">
                         <Link
                           to={`/hotels/${hotel.id}`}
-                          className="inline-flex items-center gap-1 rounded-md border border-decameron-blue/30 bg-decameron-blue/5 px-2.5 py-1 text-xs font-medium text-decameron-navy hover:bg-decameron-blue/10"
+                          className="inline-flex items-center gap-1 rounded-md border border-decameron-sky/40 bg-sky-50 px-2.5 py-1 text-xs font-semibold text-decameron-navy transition hover:bg-decameron-blue hover:text-white"
                           title="Configurar habitaciones"
                         >
                           <BedDouble className="h-3.5 w-3.5" />
@@ -271,7 +307,7 @@ export function HotelsPage() {
                           onClick={() => openEditModal(hotel)}
                           aria-label={`Editar ${hotel.name}`}
                           title="Editar hotel"
-                          className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 hover:text-decameron-navy"
+                          className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:border-decameron-sky hover:bg-sky-50 hover:text-decameron-navy"
                         >
                           <Pencil className="h-3.5 w-3.5" />
                         </button>

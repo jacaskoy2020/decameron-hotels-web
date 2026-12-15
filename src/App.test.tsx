@@ -1,17 +1,52 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import { httpClient } from "./api/httpClient";
+import { clearCatalogsCache } from "./features/catalogs/useCatalogs";
 
-describe("App Layout Base (FE-HU-01)", () => {
-  it("renderiza encabezado Decameron y muestra conexión operativa", async () => {
-    vi.spyOn(httpClient, "get").mockResolvedValueOnce({
-      data: { status: "ok", database: "connected" },
+describe("App Layout Base y Dashboard Hoteles (FE-HU-01 / FE-HU-03)", () => {
+  beforeEach(() => {
+    clearCatalogsCache();
+    vi.restoreAllMocks();
+  });
+
+  it("renderiza encabezado Decameron y listado inicial de hoteles", async () => {
+    vi.spyOn(httpClient, "get").mockImplementation((url) => {
+      if (url === "/catalogs") {
+        return Promise.resolve({
+          data: {
+            data: {
+              cities: [{ id: 1, name: "CARTAGENA" }],
+              room_types: [],
+            },
+          },
+        });
+      }
+      if (url === "/hotels") {
+        return Promise.resolve({
+          data: {
+            data: [
+              {
+                id: 1,
+                name: "DECAMERON CARTAGENA",
+                address: "CALLE 23 58-25",
+                nit: "12345678-9",
+                city: { id: 1, name: "CARTAGENA" },
+                max_rooms: 42,
+                assigned_rooms: 42,
+                available_rooms: 0,
+              },
+            ],
+          },
+        });
+      }
+      return Promise.reject(new Error(`Unexpected URL: ${url}`));
     });
 
     render(<App />);
 
     expect(screen.getByText("Hoteles Decameron")).toBeInTheDocument();
-    expect(await screen.findByText(/API operativa/i)).toBeInTheDocument();
+    expect(await screen.findByText("DECAMERON CARTAGENA")).toBeInTheDocument();
+    expect(screen.getAllByText("42 / 42").length).toBeGreaterThanOrEqual(1);
   });
 });

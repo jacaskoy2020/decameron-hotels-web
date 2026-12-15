@@ -1,0 +1,17 @@
+name: decameron-hotels-web
+type: generic
+docroot: ""
+nodejs_version: "20"
+webserver_type: generic
+omit_containers: [db]
+router_http_port: "80"
+router_https_port: "443"
+web_extra_exposed_ports:
+  - name: vite
+    container_port: 5173
+    http_port: 80
+    https_port: 443
+web_extra_daemons:
+  - name: vite
+    command: "if [ -d node_modules ]; then npm run dev; else sleep 3600; fi"
+    directory: /var/www/html

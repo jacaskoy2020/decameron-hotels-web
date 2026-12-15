@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-ssr
+coverage
+cypress/videos
+cypress/screenshots
+.env
+.env.local
+.env.*.local
+*.local
+.DS_Store
+.ddev/db_snapshots
+.ddev/.gitignore

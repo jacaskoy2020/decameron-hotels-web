@@ -1,0 +1,47 @@
+name: Frontend CI
+
+on:
+  push:
+    branches: [develop, qa, main]
+  pull_request:
+    branches: [develop, qa, main]
+
+jobs:
+  quality-and-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Prettier check
+        run: npm run format:check
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Pruebas unitarias y componentes (Vitest)
+        run: npm run test
+
+      - name: Build de producción (Vite)
+        run: npm run build
+
+      - name: Pruebas E2E en navegador (Cypress)
+        uses: cypress-io/github-action@v6
+        with:
+          start: npm run preview -- --port 5173
+          wait-on: "http://localhost:5173"
+          wait-on-timeout: 60
+        env:
+          CYPRESS_BASE_URL: "http://localhost:5173"

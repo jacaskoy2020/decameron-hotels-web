@@ -1,3 +1,16 @@
+export interface AuthUser {
+  id: number;
+  name: string;
+  email: string;
+  role: string;
+}
+
+export interface LoginResponse {
+  token: string;
+  token_type: string;
+  user: AuthUser;
+}
+
 export interface City {
   id: number;
   name: string;

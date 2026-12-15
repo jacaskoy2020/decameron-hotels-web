@@ -1,4 +1,4 @@
-describe("Decameron Hoteles - Smoke, Catálogos y Responsive (13 y 15 pulgadas)", () => {
+describe("Decameron Hoteles - Smoke y Responsive (13 y 15 pulgadas)", () => {
   const viewports: Array<[string, number, number]> = [
     ["Portátil 13 pulgadas (1280x720)", 1280, 720],
     ["Portátil 13/15 pulgadas (1366x768)", 1366, 768],
@@ -6,59 +6,42 @@ describe("Decameron Hoteles - Smoke, Catálogos y Responsive (13 y 15 pulgadas)"
   ];
 
   viewports.forEach(([label, width, height]) => {
-    it(`carga correctamente sin scroll horizontal en ${label}`, () => {
-      cy.intercept("GET", "**/api/v1/health", {
-        statusCode: 200,
-        body: { status: "ok", database: "connected" },
-      }).as("healthCheck");
-
+    it(`renderiza tabla de hoteles sin scroll horizontal en ${label}`, () => {
       cy.intercept("GET", "**/api/v1/catalogs", {
         statusCode: 200,
         body: {
           data: {
-            cities: [
-              { id: 1, name: "CARTAGENA" },
-              { id: 2, name: "SANTA MARTA" },
-            ],
-            room_types: [
-              {
-                id: 1,
-                name: "ESTANDAR",
-                accommodations: [
-                  { id: 1, name: "SENCILLA" },
-                  { id: 2, name: "DOBLE" },
-                ],
-              },
-              {
-                id: 2,
-                name: "JUNIOR",
-                accommodations: [
-                  { id: 3, name: "TRIPLE" },
-                  { id: 4, name: "CUADRUPLE" },
-                ],
-              },
-              {
-                id: 3,
-                name: "SUITE",
-                accommodations: [
-                  { id: 1, name: "SENCILLA" },
-                  { id: 2, name: "DOBLE" },
-                  { id: 3, name: "TRIPLE" },
-                ],
-              },
-            ],
+            cities: [{ id: 1, name: "CARTAGENA" }],
+            room_types: [],
           },
         },
-      }).as("catalogsCheck");
+      }).as("getCatalogs");
+
+      cy.intercept("GET", "**/api/v1/hotels*", {
+        statusCode: 200,
+        body: {
+          data: [
+            {
+              id: 1,
+              name: "DECAMERON CARTAGENA",
+              address: "CALLE 23 58-25",
+              nit: "12345678-9",
+              city: { id: 1, name: "CARTAGENA" },
+              max_rooms: 42,
+              assigned_rooms: 42,
+              available_rooms: 0,
+            },
+          ],
+        },
+      }).as("getHotels");
 
       cy.viewport(width, height);
       cy.visit("/");
-      cy.wait("@healthCheck");
-      cy.wait("@catalogsCheck");
+      cy.wait("@getHotels");
 
       cy.contains("Hoteles Decameron").should("be.visible");
-      cy.contains("ESTANDAR:").should("be.visible");
-      cy.contains("TRIPLE, CUADRUPLE").should("be.visible");
+      cy.contains("DECAMERON CARTAGENA").should("be.visible");
+      cy.contains("42 / 42").should("be.visible");
 
       cy.document().then((doc) => {
         expect(doc.documentElement.scrollWidth).to.be.lte(doc.documentElement.clientWidth);

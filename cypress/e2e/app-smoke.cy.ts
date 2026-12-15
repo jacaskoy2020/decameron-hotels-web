@@ -1,3 +1,5 @@
+import { AUTH_VISIT_OPTIONS, mockAuthenticatedSession } from "../support/e2e";
+
 describe("Decameron Hoteles - Smoke y Responsive (13 y 15 pulgadas)", () => {
   const viewports: Array<[string, number, number]> = [
     ["Portátil 13 pulgadas (1280x720)", 1280, 720],
@@ -36,7 +38,8 @@ describe("Decameron Hoteles - Smoke y Responsive (13 y 15 pulgadas)", () => {
       }).as("getHotels");
 
       cy.viewport(width, height);
-      cy.visit("/");
+      mockAuthenticatedSession();
+      cy.visit("/", AUTH_VISIT_OPTIONS);
       cy.wait("@getHotels");
 
       cy.contains("Hoteles Decameron").should("be.visible");

@@ -1,3 +1,5 @@
+import { AUTH_VISIT_OPTIONS, mockAuthenticatedSession } from "../support/e2e";
+
 describe("Asignación de Habitaciones y Acomodaciones (FE-HU-06..07)", () => {
   it("aplica matriz dinámica Estándar/Junior/Suite, bloquea al llegar a 42/42 y permite editar/eliminar", () => {
     const catalogs = {
@@ -91,7 +93,8 @@ describe("Asignación de Habitaciones y Acomodaciones (FE-HU-06..07)", () => {
     }).as("deleteRoom");
 
     cy.viewport(1366, 768);
-    cy.visit("/hotels/1");
+    mockAuthenticatedSession();
+    cy.visit("/hotels/1", AUTH_VISIT_OPTIONS);
     cy.wait("@getHotelDetail");
 
     cy.contains("DECAMERON CARTAGENA").should("be.visible");

@@ -1,7 +1,16 @@
-import { Link, Outlet } from "react-router-dom";
-import { Building2 } from "lucide-react";
+import { Link, Outlet, useNavigate } from "react-router-dom";
+import { Building2, LogOut, UserCircle2 } from "lucide-react";
+import { useAuth } from "../../features/auth/auth-context";
 
 export function AppLayout() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    await logout();
+    navigate("/login", { replace: true });
+  };
+
   return (
     <div className="flex min-h-screen flex-col bg-slate-50">
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-decameron-navy text-white shadow-sm">
@@ -18,13 +27,29 @@ export function AppLayout() {
             </div>
           </Link>
 
-          <nav aria-label="Navegación principal" className="flex items-center gap-4 text-sm">
+          <nav aria-label="Navegación principal" className="flex items-center gap-3 text-sm">
             <Link
               to="/"
               className="rounded-md px-3 py-1.5 font-medium text-slate-100 transition hover:bg-white/10"
             >
               Hoteles
             </Link>
+            {user && (
+              <div className="flex items-center gap-2.5 border-l border-white/20 pl-3">
+                <span className="hidden items-center gap-1.5 text-xs text-slate-200 sm:inline-flex">
+                  <UserCircle2 className="h-4 w-4 text-decameron-gold" />
+                  {user.name}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => void handleLogout()}
+                  className="inline-flex items-center gap-1 rounded-md border border-white/25 px-2.5 py-1 text-xs font-medium text-white transition hover:bg-white/10"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  Salir
+                </button>
+              </div>
+            )}
           </nav>
         </div>
       </header>

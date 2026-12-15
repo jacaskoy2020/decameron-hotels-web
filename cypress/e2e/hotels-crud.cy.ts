@@ -89,6 +89,7 @@ describe("Gestión de Hoteles - CRUD y Errores 422 (FE-HU-03..05)", () => {
     cy.contains("¿Seguro que deseas eliminar").should("be.visible");
     cy.contains("button", /^Eliminar$/).click();
     cy.wait("@deleteHotel");
-    cy.contains("DECAMERON GALEON").should("not.exist");
+    cy.contains("eliminado correctamente").should("be.visible");
+    cy.get("table").should("not.contain", "DECAMERON GALEON");
   });
 });

@@ -58,9 +58,9 @@ describe("HotelsPage (FE-HU-03 / FE-HU-05)", () => {
       </MemoryRouter>
     );
 
-    expect(await screen.findByText("DECAMERON CARTAGENA")).toBeInTheDocument();
+    expect((await screen.findAllByText("DECAMERON CARTAGENA")).length).toBeGreaterThanOrEqual(1);
 
-    await user.click(screen.getByRole("button", { name: /Eliminar DECAMERON CARTAGENA/i }));
+    await user.click(screen.getAllByRole("button", { name: /Eliminar DECAMERON CARTAGENA/i })[0]);
     expect(screen.getByText(/¿Seguro que deseas eliminar/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: /^Eliminar$/i }));

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { AlertCircle, KeyRound, Loader2, LogIn } from "lucide-react";
+import { AlertCircle, Loader2, LogIn } from "lucide-react";
 import { useAuth } from "./auth-context";
 import { extractApiError } from "../../api/httpClient";
 import { DecameronLogo } from "../../components/ui/DecameronLogo";
@@ -17,12 +17,6 @@ export function LoginPage() {
   if (isAuthenticated) {
     return <Navigate to="/" replace />;
   }
-
-  const fillDemoCredentials = () => {
-    setEmail("gerente@decameron.com");
-    setPassword("Decameron2026*");
-    setErrorMsg(null);
-  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -47,7 +41,6 @@ export function LoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-decameron-navy via-decameron-blue to-decameron-sky p-4">
       <div className="grid w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl md:grid-cols-12">
-        {/* Panel lateral limpio */}
         <div className="hidden flex-col justify-between bg-gradient-to-br from-decameron-navy via-decameron-blue to-decameron-sky p-8 text-white md:col-span-5 md:flex">
           <div>
             <DecameronLogo variant="light" />
@@ -58,8 +51,7 @@ export function LoginPage() {
           <p className="text-[11px] text-sky-200">All Inclusive Hotels &amp; Resorts</p>
         </div>
 
-        {/* Panel derecho: formulario */}
-        <div className="p-7 sm:p-8 md:col-span-7">
+        <div className="flex flex-col justify-center p-7 sm:p-9 md:col-span-7">
           <div className="mb-5 md:hidden">
             <DecameronLogo variant="dark" compact />
           </div>
@@ -91,7 +83,7 @@ export function LoginPage() {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="gerente@decameron.com"
+                placeholder="correo@decameron.com"
                 className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-decameron-blue focus:outline-none focus:ring-2 focus:ring-decameron-sky/25"
               />
             </div>
@@ -133,20 +125,6 @@ export function LoginPage() {
               )}
             </button>
           </form>
-
-          <div className="mt-5 flex items-center justify-between gap-2 rounded-lg border border-orange-200 bg-decameron-sand px-3 py-2.5 text-xs">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-700">
-              <KeyRound className="h-3.5 w-3.5 text-decameron-gold" />
-              gerente@decameron.com
-            </span>
-            <button
-              type="button"
-              onClick={fillDemoCredentials}
-              className="rounded-md bg-decameron-gold px-2.5 py-1 text-[11px] font-bold text-white transition hover:bg-orange-600"
-            >
-              Autocompletar
-            </button>
-          </div>
         </div>
       </div>
     </div>

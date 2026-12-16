@@ -23,7 +23,7 @@ Aplicación web desacoplada (SPA) construida con **React 18 + Vite + TypeScript 
 ## Acceso al Sistema (Autenticación Bearer Token)
 
 Al abrir la aplicación verás la pantalla de inicio de sesión protegida con **Laravel Sanctum**.
-Puedes usar el botón **"Autocompletar"** en el formulario o ingresar con:
+Credenciales del usuario gerente precargado por Seeder:
 - **Correo:** `gerente@decameron.com`
 - **Contraseña:** `Decameron2026*`
 

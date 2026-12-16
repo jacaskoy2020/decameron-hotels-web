@@ -52,8 +52,8 @@ export function AppLayout() {
       </main>
 
       <footer className="border-t border-slate-200 bg-white py-3 text-center text-xs text-slate-500">
-        <span className="font-semibold text-decameron-navy">Hoteles Decameron de Colombia</span> ·
-        All Inclusive Hotels &amp; Resorts · Plataforma de Operaciones Hoteleras
+        <span className="font-semibold text-decameron-navy">Hoteles Decameron</span> · All Inclusive
+        Hotels &amp; Resorts
       </footer>
     </div>
   );

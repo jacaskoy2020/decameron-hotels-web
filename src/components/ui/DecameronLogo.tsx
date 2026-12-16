@@ -69,7 +69,7 @@ export function DecameronLogo({ variant = "light", compact = false }: DecameronL
             isLight ? "text-sky-100" : "text-decameron-gold"
           }`}
         >
-          All Inclusive Hotels &amp; Resorts · Operaciones
+          Operaciones Hoteleras
         </span>
       </div>
     </div>

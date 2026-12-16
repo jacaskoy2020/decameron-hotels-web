@@ -5,10 +5,12 @@ export default {
     extend: {
       colors: {
         decameron: {
-          navy: "#0f2b46",
-          blue: "#1d4e78",
-          gold: "#d99b26",
-          sand: "#fef3c7",
+          navy: "#003B73",
+          blue: "#005DAA",
+          sky: "#0095D9",
+          gold: "#F58220",
+          sun: "#FDB913",
+          sand: "#FFF7EB",
         },
       },
     },

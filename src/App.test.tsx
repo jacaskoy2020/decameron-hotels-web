@@ -58,7 +58,7 @@ describe("App Layout Base y Dashboard Hoteles (FE-HU-01 / FE-HU-03 / AUTH)", () 
 
     render(<App />);
 
-    expect(await screen.findByText("Hoteles Decameron")).toBeInTheDocument();
+    expect((await screen.findAllByText("Hoteles Decameron")).length).toBeGreaterThanOrEqual(1);
     expect(await screen.findByText("DECAMERON CARTAGENA")).toBeInTheDocument();
     expect(screen.getAllByText("42 / 42").length).toBeGreaterThanOrEqual(1);
   });

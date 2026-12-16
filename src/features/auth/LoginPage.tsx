@@ -40,23 +40,13 @@ export function LoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-decameron-navy via-decameron-blue to-decameron-sky p-4">
-      <div className="grid w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl md:grid-cols-12">
-        <div className="hidden flex-col justify-between bg-gradient-to-br from-decameron-navy via-decameron-blue to-decameron-sky p-8 text-white md:col-span-5 md:flex">
-          <div>
-            <DecameronLogo variant="light" />
-            <div className="mt-6 h-1 w-12 rounded-full bg-decameron-gold" />
-            <h1 className="mt-5 text-2xl font-extrabold leading-snug">Gestión Hotelera</h1>
-            <p className="mt-2 text-xs text-sky-100">Hoteles, habitaciones y acomodaciones.</p>
-          </div>
-          <p className="text-[11px] text-sky-200">All Inclusive Hotels &amp; Resorts</p>
+      <div className="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl">
+        <div className="border-b-[3px] border-decameron-gold bg-gradient-to-r from-decameron-navy via-decameron-blue to-decameron-sky px-7 py-5">
+          <DecameronLogo variant="light" />
         </div>
 
-        <div className="flex flex-col justify-center p-7 sm:p-9 md:col-span-7">
-          <div className="mb-5 md:hidden">
-            <DecameronLogo variant="dark" compact />
-          </div>
-
-          <h2 className="text-xl font-extrabold text-decameron-navy">Iniciar sesión</h2>
+        <div className="p-7">
+          <h1 className="text-lg font-extrabold text-decameron-navy">Iniciar sesión</h1>
 
           {errorMsg && (
             <div

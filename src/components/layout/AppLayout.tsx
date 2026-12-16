@@ -23,12 +23,12 @@ export function AppLayout() {
           <nav aria-label="Navegación principal" className="flex items-center gap-3 text-sm">
             <Link
               to="/"
-              className="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-white transition hover:bg-white/20"
+              className="hidden rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-white transition hover:bg-white/20 sm:inline-block"
             >
               Hoteles
             </Link>
             {user && (
-              <div className="flex items-center gap-2.5 border-l border-white/25 pl-3">
+              <div className="flex items-center gap-2.5 sm:border-l sm:border-white/25 sm:pl-3">
                 <span className="hidden items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs font-medium text-sky-50 sm:inline-flex">
                   <UserCircle2 className="h-4 w-4 text-decameron-sun" />
                   {user.name}

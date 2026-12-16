@@ -143,7 +143,7 @@ export function HotelDetailPage() {
             </div>
           </div>
 
-          <div className="min-w-[230px] rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5">
+          <div className="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 sm:w-auto sm:min-w-[230px]">
             <div className="flex items-center justify-between text-xs">
               <span className="font-medium text-slate-600">Ocupación</span>
               <span
@@ -184,69 +184,126 @@ export function HotelDetailPage() {
               <p className="text-sm font-medium text-slate-600">Sin habitaciones configuradas.</p>
             </div>
           ) : (
-            <table className="w-full table-fixed border-collapse text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-600">
-                <tr>
-                  <th className="w-[18%] px-4 py-2.5 font-semibold">Cantidad</th>
-                  <th className="w-[31%] px-3 py-2.5 font-semibold">Tipo Habitación</th>
-                  <th className="w-[31%] px-3 py-2.5 font-semibold">Acomodación</th>
-                  <th className="w-[20%] px-4 py-2.5 text-right font-semibold">Acciones</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
+            <>
+              <div className="divide-y divide-slate-100 sm:hidden">
                 {rooms.map((room) => (
-                  <tr
+                  <div
                     key={room.id}
-                    className={`transition hover:bg-slate-50/70 ${
+                    className={`flex items-center justify-between gap-3 px-4 py-3 ${
                       editingRoom?.id === room.id ? "bg-amber-50/70" : ""
                     }`}
                   >
-                    <td className="px-4 py-2.5 font-bold text-decameron-navy">{room.quantity}</td>
-                    <td className="truncate px-3 py-2.5 text-xs">
-                      <span
-                        className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${roomTypeBadgeClass(room.room_type.name)}`}
-                      >
-                        {room.room_type.name}
-                      </span>
-                    </td>
-                    <td className="truncate px-3 py-2.5 text-xs text-slate-700">
-                      {room.accommodation.name}
-                    </td>
-                    <td className="px-4 py-2.5">
-                      <div className="flex items-center justify-end gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => setEditingRoom(room)}
-                          aria-label={`Editar ${room.room_type.name} ${room.accommodation.name}`}
-                          title="Editar configuración"
-                          className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 hover:text-decameron-navy"
+                    <div className="min-w-0 space-y-1">
+                      <div className="flex items-center gap-2">
+                        <span className="text-base font-extrabold text-decameron-navy">
+                          {room.quantity}
+                        </span>
+                        <span
+                          className={`inline-block rounded-full border px-2 py-0.5 text-[11px] font-bold ${roomTypeBadgeClass(room.room_type.name)}`}
                         >
-                          <Pencil className="h-3.5 w-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setDeletingRoom(room)}
-                          aria-label={`Eliminar ${room.room_type.name} ${room.accommodation.name}`}
-                          title="Eliminar configuración"
-                          className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
+                          {room.room_type.name}
+                        </span>
                       </div>
-                    </td>
-                  </tr>
+                      <p className="text-xs text-slate-600">{room.accommodation.name}</p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setEditingRoom(room)}
+                        aria-label={`Editar ${room.room_type.name} ${room.accommodation.name}`}
+                        className="rounded-md border border-slate-200 p-1.5 text-slate-600"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDeletingRoom(room)}
+                        aria-label={`Eliminar ${room.room_type.name} ${room.accommodation.name}`}
+                        className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:text-rose-600"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
                 ))}
-              </tbody>
-              <tfoot className="border-t border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700">
-                <tr>
-                  <td className="px-4 py-2.5 text-decameron-navy">Total: {hotel.assigned_rooms}</td>
-                  <td className="px-3 py-2.5">Máximo: {hotel.max_rooms}</td>
-                  <td colSpan={2} className="px-4 py-2.5 text-right">
-                    Disponibles: {hotel.available_rooms}
-                  </td>
-                </tr>
-              </tfoot>
-            </table>
+                <div className="flex items-center justify-between bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-700">
+                  <span className="text-decameron-navy">
+                    Total: {hotel.assigned_rooms} / {hotel.max_rooms}
+                  </span>
+                  <span>Disponibles: {hotel.available_rooms}</span>
+                </div>
+              </div>
+
+              <div className="hidden overflow-x-auto sm:block">
+                <table className="w-full table-fixed border-collapse text-left text-sm">
+                  <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wide text-slate-600">
+                    <tr>
+                      <th className="w-[18%] px-4 py-2.5 font-semibold">Cantidad</th>
+                      <th className="w-[31%] px-3 py-2.5 font-semibold">Tipo Habitación</th>
+                      <th className="w-[31%] px-3 py-2.5 font-semibold">Acomodación</th>
+                      <th className="w-[20%] px-4 py-2.5 text-right font-semibold">Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {rooms.map((room) => (
+                      <tr
+                        key={room.id}
+                        className={`transition hover:bg-slate-50/70 ${
+                          editingRoom?.id === room.id ? "bg-amber-50/70" : ""
+                        }`}
+                      >
+                        <td className="px-4 py-2.5 font-bold text-decameron-navy">
+                          {room.quantity}
+                        </td>
+                        <td className="truncate px-3 py-2.5 text-xs">
+                          <span
+                            className={`inline-block rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${roomTypeBadgeClass(room.room_type.name)}`}
+                          >
+                            {room.room_type.name}
+                          </span>
+                        </td>
+                        <td className="truncate px-3 py-2.5 text-xs text-slate-700">
+                          {room.accommodation.name}
+                        </td>
+                        <td className="px-4 py-2.5">
+                          <div className="flex items-center justify-end gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => setEditingRoom(room)}
+                              aria-label={`Editar ${room.room_type.name} ${room.accommodation.name}`}
+                              title="Editar configuración"
+                              className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100 hover:text-decameron-navy"
+                            >
+                              <Pencil className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setDeletingRoom(room)}
+                              aria-label={`Eliminar ${room.room_type.name} ${room.accommodation.name}`}
+                              title="Eliminar configuración"
+                              className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                  <tfoot className="border-t border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700">
+                    <tr>
+                      <td className="px-4 py-2.5 text-decameron-navy">
+                        Total: {hotel.assigned_rooms}
+                      </td>
+                      <td className="px-3 py-2.5">Máximo: {hotel.max_rooms}</td>
+                      <td colSpan={2} className="px-4 py-2.5 text-right">
+                        Disponibles: {hotel.available_rooms}
+                      </td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </>
           )}
         </div>
 

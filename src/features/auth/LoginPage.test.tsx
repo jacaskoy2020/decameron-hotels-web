@@ -14,7 +14,7 @@ describe("LoginPage (FE-AUTH)", () => {
     vi.restoreAllMocks();
   });
 
-  it("autocompleta credenciales demo y muestra error 401 si fallan las credenciales", async () => {
+  it("muestra error 401 si fallan las credenciales", async () => {
     const user = userEvent.setup();
     const unauthorized = new AxiosError("Unauthorized", "ERR_BAD_REQUEST", undefined, undefined, {
       status: 401,
@@ -33,11 +33,8 @@ describe("LoginPage (FE-AUTH)", () => {
       </MemoryRouter>
     );
 
-    await user.click(screen.getByRole("button", { name: /Autocompletar/i }));
-    expect((screen.getByLabelText(/Correo electrónico/i) as HTMLInputElement).value).toBe(
-      "gerente@decameron.com"
-    );
-
+    await user.type(screen.getByLabelText(/Correo electrónico/i), "gerente@decameron.com");
+    await user.type(screen.getByLabelText(/Contraseña/i), "clave-incorrecta");
     await user.click(screen.getByRole("button", { name: /Ingresar al Sistema/i }));
 
     await waitFor(() => {

@@ -82,12 +82,7 @@ export function HotelsPage() {
     <section className="space-y-4">
       {/* Encabezado y acción principal */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-extrabold text-decameron-navy">Hoteles de la Compañía</h1>
-          <p className="text-xs text-slate-600">
-            Administra los datos tributarios (NIT) y la distribución de habitaciones por hotel.
-          </p>
-        </div>
+        <h1 className="text-xl font-extrabold text-decameron-navy">Hoteles</h1>
 
         <button
           type="button"
@@ -107,7 +102,7 @@ export function HotelsPage() {
           </div>
           <div>
             <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
-              Hoteles registrados
+              Hoteles
             </p>
             <p className="text-lg font-extrabold text-decameron-navy">{hotels.length}</p>
           </div>
@@ -119,7 +114,7 @@ export function HotelsPage() {
           </div>
           <div>
             <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
-              Habitaciones configuradas
+              Configuradas
             </p>
             <p className="text-lg font-extrabold text-decameron-navy">
               {totalAssignedRooms} / {totalMaxRooms}
@@ -133,7 +128,7 @@ export function HotelsPage() {
           </div>
           <div>
             <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
-              Cupo disponible por asignar
+              Disponibles
             </p>
             <p className="text-lg font-extrabold text-emerald-700">{totalAvailableRooms}</p>
           </div>
@@ -154,7 +149,7 @@ export function HotelsPage() {
               setSearchInput(e.target.value);
               if (e.target.value === "") setActiveSearch("");
             }}
-            placeholder="Buscar por nombre, NIT o ciudad..."
+            placeholder="Buscar hotel, NIT o ciudad..."
             aria-label="Buscar hoteles"
             className="w-full rounded-lg border border-slate-300 py-1.5 pl-9 pr-3 text-sm focus:border-decameron-blue focus:outline-none focus:ring-2 focus:ring-decameron-sky/20"
           />

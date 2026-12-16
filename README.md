@@ -4,7 +4,9 @@ Aplicación web desacoplada (SPA) construida con **React 18 + Vite + TypeScript 
 
 - **Repositorio Frontend (este repo):** https://github.com/jacaskoy2020/decameron-hotels-web
 - **Repositorio Backend API (Laravel + PostgreSQL):** https://github.com/jacaskoy2020/decameron-hotels-api
-- **Link en producción (Vercel):** *(actualizar tras conectar en 1 clic con GitHub en Vercel)*
+- **Aplicación en Producción (Vercel):** https://decameron-hotels-web-seven.vercel.app
+- **API REST en Producción (Render):** https://decameron-hotels-api.onrender.com/api/v1
+- **Swagger UI en Producción:** https://decameron-hotels-api.onrender.com/api/docs
 
 ---
 

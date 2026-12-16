@@ -1,5 +1,5 @@
 describe("Autenticación Bearer Token (Login, 401, Rutas Protegidas y Logout)", () => {
-  it("redirige a /login sin sesión, muestra error 401, inicia sesión demo y cierra sesión", () => {
+  it("redirige a /login sin sesión, muestra error 401, inicia sesión y cierra sesión", () => {
     cy.intercept("POST", "**/api/v1/auth/login", (req) => {
       if (req.body.password === "clave-mala") {
         req.reply({
@@ -44,8 +44,8 @@ describe("Autenticación Bearer Token (Login, 401, Rutas Protegidas y Logout)", 
     cy.wait("@loginReq");
     cy.contains("Credenciales inválidas").should("be.visible");
 
-    // 2. Botón Autocompletar + Login exitoso
-    cy.contains("button", "Autocompletar").click();
+    // 2. Login exitoso ingresando contraseña válida
+    cy.get("#login-password").clear().type("Decameron2026*");
     cy.contains("button", "Ingresar al Sistema").click();
     cy.wait("@loginReq");
 

@@ -71,7 +71,7 @@ describe("Decameron Hoteles - Auditoría Responsive (Móvil, Tablet, 13 y 15 pul
       mockAuthenticatedSession();
       cy.visit("/", AUTH_VISIT_OPTIONS);
       cy.wait("@getHotels");
-      cy.contains("DECAMERON CARTAGENA").should("be.visible");
+      cy.contains("a:visible", "DECAMERON CARTAGENA").should("be.visible");
       cy.document().then((doc) => {
         expect(doc.documentElement.scrollWidth).to.be.lte(doc.documentElement.clientWidth);
       });

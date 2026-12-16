@@ -85,7 +85,7 @@ describe("Gestión de Hoteles - CRUD y Errores 422 (FE-HU-03..05)", () => {
     cy.get("#hotel-nit").clear().type("900555444-1");
     cy.contains("button", "Crear Hotel").click();
     cy.wait("@createHotel");
-    cy.contains("DECAMERON GALEON").should("be.visible");
+    cy.get("table").contains("DECAMERON GALEON").should("be.visible");
 
     // 3. Eliminar hotel recién creado con diálogo de confirmación
     cy.get("table").find('button[aria-label="Eliminar DECAMERON GALEON"]').click();

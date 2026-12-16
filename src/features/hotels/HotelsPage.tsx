@@ -224,17 +224,9 @@ export function HotelsPage() {
         )}
 
         {!loading && !error && hotels.length > 0 && (
-          <table className="w-full table-fixed border-collapse text-left text-sm">
-            <thead className="border-b border-sky-100 bg-sky-50/70 text-xs uppercase tracking-wide text-decameron-navy">
-              <tr>
-                <th className="w-[30%] px-4 py-2.5 font-bold">Hotel</th>
-                <th className="w-[15%] px-3 py-2.5 font-bold">Ciudad</th>
-                <th className="w-[14%] px-3 py-2.5 font-bold">NIT</th>
-                <th className="w-[21%] px-3 py-2.5 font-bold">Capacidad</th>
-                <th className="w-[20%] px-4 py-2.5 text-right font-bold">Acciones</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100">
+          <>
+            {/* Vista móvil en tarjetas (< 768px) */}
+            <div className="divide-y divide-slate-100 md:hidden">
               {hotels.map((hotel) => {
                 const percent =
                   hotel.max_rooms > 0
@@ -242,41 +234,43 @@ export function HotelsPage() {
                     : 0;
                 const isFull = hotel.available_rooms === 0;
                 return (
-                  <tr key={hotel.id} className="transition hover:bg-sky-50/40">
-                    <td className="px-4 py-3">
-                      <Link
-                        to={`/hotels/${hotel.id}`}
-                        className="block truncate font-bold text-decameron-navy hover:text-decameron-blue hover:underline"
+                  <div key={hotel.id} className="space-y-3 p-4">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <Link
+                          to={`/hotels/${hotel.id}`}
+                          className="block truncate font-bold text-decameron-navy hover:underline"
+                        >
+                          {hotel.name}
+                        </Link>
+                        <p className="truncate text-xs text-slate-500">{hotel.address}</p>
+                        <p className="mt-1 flex flex-wrap items-center gap-x-3 text-xs text-slate-600">
+                          <span className="inline-flex items-center gap-1">
+                            <MapPin className="h-3 w-3 text-decameron-sky" />
+                            {hotel.city.name}
+                          </span>
+                          <span className="font-mono">NIT: {hotel.nit}</span>
+                        </p>
+                      </div>
+                      <span
+                        className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                          isFull
+                            ? "bg-emerald-100 text-emerald-800"
+                            : "bg-orange-100 text-orange-800"
+                        }`}
                       >
-                        {hotel.name}
-                      </Link>
-                      <span className="block truncate text-xs text-slate-500">{hotel.address}</span>
-                    </td>
-                    <td className="truncate px-3 py-3 text-xs font-medium text-slate-700">
-                      <span className="inline-flex items-center gap-1">
-                        <MapPin className="h-3 w-3 shrink-0 text-decameron-sky" />
-                        {hotel.city.name}
+                        {isFull ? "Completo" : `Disp: ${hotel.available_rooms}`}
                       </span>
-                    </td>
-                    <td className="truncate px-3 py-3 font-mono text-xs text-slate-700">
-                      {hotel.nit}
-                    </td>
-                    <td className="px-3 py-3">
+                    </div>
+
+                    <div>
                       <div className="flex items-center justify-between text-xs">
+                        <span className="text-slate-500">Capacidad</span>
                         <span className="font-bold text-slate-800">
                           {hotel.assigned_rooms} / {hotel.max_rooms}
                         </span>
-                        <span
-                          className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
-                            isFull
-                              ? "bg-emerald-100 text-emerald-800"
-                              : "bg-orange-100 text-orange-800"
-                          }`}
-                        >
-                          {isFull ? "Completo" : `Disp: ${hotel.available_rooms}`}
-                        </span>
                       </div>
-                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+                      <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
                         <div
                           className={`h-full rounded-full ${
                             isFull
@@ -286,42 +280,142 @@ export function HotelsPage() {
                           style={{ width: `${percent}%` }}
                         />
                       </div>
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex items-center justify-end gap-1.5">
-                        <Link
-                          to={`/hotels/${hotel.id}`}
-                          className="inline-flex items-center gap-1 rounded-md border border-decameron-sky/40 bg-sky-50 px-2.5 py-1 text-xs font-semibold text-decameron-navy transition hover:bg-decameron-blue hover:text-white"
-                          title="Configurar habitaciones"
-                        >
-                          <BedDouble className="h-3.5 w-3.5" />
-                          <span>Habitaciones</span>
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() => openEditModal(hotel)}
-                          aria-label={`Editar ${hotel.name}`}
-                          title="Editar hotel"
-                          className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:border-decameron-sky hover:bg-sky-50 hover:text-decameron-navy"
-                        >
-                          <Pencil className="h-3.5 w-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setDeletingHotel(hotel)}
-                          aria-label={`Eliminar ${hotel.name}`}
-                          title="Eliminar hotel"
-                          className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
+                    </div>
+
+                    <div className="flex items-center gap-2 pt-1">
+                      <Link
+                        to={`/hotels/${hotel.id}`}
+                        className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-decameron-sky/40 bg-sky-50 px-3 py-1.5 text-xs font-semibold text-decameron-navy"
+                      >
+                        <BedDouble className="h-3.5 w-3.5" />
+                        Habitaciones
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => openEditModal(hotel)}
+                        aria-label={`Editar ${hotel.name}`}
+                        className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-sky-50"
+                      >
+                        <Pencil className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setDeletingHotel(hotel)}
+                        aria-label={`Eliminar ${hotel.name}`}
+                        className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-rose-50 hover:text-rose-600"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
                 );
               })}
-            </tbody>
-          </table>
+            </div>
+
+            {/* Vista tablet y desktop (>= 768px) */}
+            <div className="hidden overflow-x-auto md:block">
+              <table className="w-full min-w-[680px] table-fixed border-collapse text-left text-sm">
+                <thead className="border-b border-sky-100 bg-sky-50/70 text-xs uppercase tracking-wide text-decameron-navy">
+                  <tr>
+                    <th className="w-[30%] px-4 py-2.5 font-bold">Hotel</th>
+                    <th className="w-[15%] px-3 py-2.5 font-bold">Ciudad</th>
+                    <th className="w-[14%] px-3 py-2.5 font-bold">NIT</th>
+                    <th className="w-[21%] px-3 py-2.5 font-bold">Capacidad</th>
+                    <th className="w-[20%] px-4 py-2.5 text-right font-bold">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {hotels.map((hotel) => {
+                    const percent =
+                      hotel.max_rooms > 0
+                        ? Math.min(100, Math.round((hotel.assigned_rooms / hotel.max_rooms) * 100))
+                        : 0;
+                    const isFull = hotel.available_rooms === 0;
+                    return (
+                      <tr key={hotel.id} className="transition hover:bg-sky-50/40">
+                        <td className="px-4 py-3">
+                          <Link
+                            to={`/hotels/${hotel.id}`}
+                            className="block truncate font-bold text-decameron-navy hover:text-decameron-blue hover:underline"
+                          >
+                            {hotel.name}
+                          </Link>
+                          <span className="block truncate text-xs text-slate-500">
+                            {hotel.address}
+                          </span>
+                        </td>
+                        <td className="truncate px-3 py-3 text-xs font-medium text-slate-700">
+                          <span className="inline-flex items-center gap-1">
+                            <MapPin className="h-3 w-3 shrink-0 text-decameron-sky" />
+                            {hotel.city.name}
+                          </span>
+                        </td>
+                        <td className="truncate px-3 py-3 font-mono text-xs text-slate-700">
+                          {hotel.nit}
+                        </td>
+                        <td className="px-3 py-3">
+                          <div className="flex items-center justify-between text-xs">
+                            <span className="font-bold text-slate-800">
+                              {hotel.assigned_rooms} / {hotel.max_rooms}
+                            </span>
+                            <span
+                              className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                                isFull
+                                  ? "bg-emerald-100 text-emerald-800"
+                                  : "bg-orange-100 text-orange-800"
+                              }`}
+                            >
+                              {isFull ? "Completo" : `Disp: ${hotel.available_rooms}`}
+                            </span>
+                          </div>
+                          <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+                            <div
+                              className={`h-full rounded-full ${
+                                isFull
+                                  ? "bg-emerald-500"
+                                  : "bg-gradient-to-r from-decameron-gold to-decameron-sun"
+                              }`}
+                              style={{ width: `${percent}%` }}
+                            />
+                          </div>
+                        </td>
+                        <td className="px-4 py-3">
+                          <div className="flex items-center justify-end gap-1.5">
+                            <Link
+                              to={`/hotels/${hotel.id}`}
+                              className="inline-flex items-center gap-1 rounded-md border border-decameron-sky/40 bg-sky-50 px-2.5 py-1 text-xs font-semibold text-decameron-navy transition hover:bg-decameron-blue hover:text-white"
+                              title="Configurar habitaciones"
+                            >
+                              <BedDouble className="h-3.5 w-3.5" />
+                              <span>Habitaciones</span>
+                            </Link>
+                            <button
+                              type="button"
+                              onClick={() => openEditModal(hotel)}
+                              aria-label={`Editar ${hotel.name}`}
+                              title="Editar hotel"
+                              className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:border-decameron-sky hover:bg-sky-50 hover:text-decameron-navy"
+                            >
+                              <Pencil className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setDeletingHotel(hotel)}
+                              aria-label={`Eliminar ${hotel.name}`}
+                              title="Eliminar hotel"
+                              className="rounded-md border border-slate-200 p-1.5 text-slate-600 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </>
         )}
       </div>
 

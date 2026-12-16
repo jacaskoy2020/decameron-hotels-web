@@ -119,7 +119,7 @@ describe("Asignación de Habitaciones y Acomodaciones (FE-HU-06..07)", () => {
     cy.contains("button", "Agregar Configuración").should("be.disabled");
 
     // Eliminar fila recién creada libera cupo
-    cy.get('button[aria-label="Eliminar ESTANDAR DOBLE"]').click();
+    cy.get("table").find('button[aria-label="Eliminar ESTANDAR DOBLE"]').click();
     cy.contains("button", /^Eliminar$/).click();
     cy.wait("@deleteRoom");
     cy.wait("@getHotelDetail");
